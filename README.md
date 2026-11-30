@@ -45,6 +45,7 @@ While the patches were written, the replay of the 91 packages measured each step
 | patch 7: packages rewritten for mhs before solving, so that `ghc-compat` and the forks come from Hackage and mhs needs nothing installed ([CI run](https://github.com/ulysses4ever/cabal-mhs-testsuite/actions/runs/38363564839), [local run](results/2026-10-13-local-base-only/summary.md)) | 91 |
 | patch 8: the C sources of libraries; from here on, every executable is also run, and seven of them call into their package ([CI run](https://github.com/ulysses4ever/cabal-mhs-testsuite/actions/runs/38396355580), with GCC 13; [local run](results/2026-10-13-local-csources/summary.md), with GCC 15) | 91 build and run |
 | patch 9: `cabal install --lib` installs libraries for plain mhs, which CI tests with `MHS/InstallLib` ([CI run](https://github.com/ulysses4ever/cabal-mhs-testsuite/actions/runs/38403646037)) | 91 build and run |
+| the PR after review, without the rewrites: the project names the forks and lets mhs find `ghc-compat`, on MicroHs's list at `29c206d` with mhs 0.17.1.0 ([CI run](https://github.com/ulysses4ever/cabal-mhs-testsuite/actions/runs/46341442510), [local runs](results/2026-11-29-no-rewrites)) | 89 build and run: `hspec-core` and `hspec` run into a stack overflow of mhs 0.17.1.0 |
 
 ## Building MicroHs with cabal
 
