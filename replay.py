@@ -15,10 +15,16 @@ What mcabal does differently is mimicked:
 
 * The --git overrides of the Makefile become source-repository-package
   stanzas, kept in the projects of the later steps once the package builds.
-* mcabal adds ghc-compat to the dependencies of every package, and uses the
-  forks array-mhs and random-mhs wherever a package depends on array or
-  random. With the patches, cabal does the same, so mhs needs nothing
-  installed besides what 'make minstall' installs.
+* mcabal adds ghc-compat to the dependencies of every package. cabal builds
+  a package with the dependencies it declares, so the replay does what
+  cabal's user guide gives as a stopgap: it installs ghc-compat into a
+  directory of its own, once, and the project gives every package the
+  option that makes mhs search that directory. --without-ghc-compat leaves
+  that out, to see which packages need it.
+* mcabal uses the forks array-mhs and random-mhs wherever a package depends
+  on array or random. cabal leaves that to the project: FORKS below become
+  source-repository-package stanzas that give a fork the name of the
+  original as it is checked out.
 * mcabal ignores version bounds, so project.extra lifts the few bounds that
   stand between a package and the versions of its dependencies that support
   mhs.
@@ -28,6 +34,7 @@ What mcabal does differently is mimicked:
   package of the projects from its own step on.
 
 Usage: replay.py --cabal CABAL --makefile MicroHs/Makefile.packages --work DIR
+                 [--without-ghc-compat]
 mhs must be on the PATH.
 """
 import argparse
@@ -211,6 +218,17 @@ def prepare_patched(cabal, work, pkg):
 CORPUS_OPTIONS = "-optl -Wl,--no-as-needed" if sys.platform.startswith("linux") else ""
 
 
+# Where install_ghc_compat installed ghc-compat, or nothing.
+GHC_COMPAT_DIR = ""
+
+# The forks that MicroHs has of the packages mhs cannot compile, as
+# (original, repository, commit).
+FORKS = [
+    ("array", "https://github.com/augustss/array-mhs", "cbc2dbc31a84c7bcebef4a15b045e4ce21b27984"),
+    ("random", "https://github.com/augustss/random-mhs", "783e2720de3f94b60deb0b7701bb7f493bb77202"),
+]
+
+
 def project_file(git_entries, patched, extra):
     lines = [
         "packages: corpus" + "".join(" patched/" + pkg for pkg in patched),
@@ -223,6 +241,11 @@ def project_file(git_entries, patched, extra):
     ]
     if CORPUS_OPTIONS:
         lines += ["package corpus", "  mhs-options: " + CORPUS_OPTIONS, ""]
+    # cabal does not add ghc-compat to the dependencies of a package, as mcabal
+    # does: mhs searches the directory where it is installed, for every
+    # package.
+    if GHC_COMPAT_DIR:
+        lines += ["package *", "  mhs-options: -a" + GHC_COMPAT_DIR, ""]
     for e in git_entries:
         lines += ["source-repository-package", "  type: git", "  location: " + e["git"]]
         if e["branch"]:
@@ -230,7 +253,44 @@ def project_file(git_entries, patched, extra):
         if e["subdir"]:
             lines.append("  subdir: " + e["subdir"])
         lines.append("")
+    for name, location, commit in FORKS:
+        rename = "sed 's/^name:.*/name: {0}/' {0}-mhs.cabal > {0}.cabal && rm {0}-mhs.cabal".format(name)
+        lines += [
+            "source-repository-package",
+            "  type: git",
+            "  location: " + location,
+            "  tag: " + commit,
+            '  post-checkout-command: sh -c "' + rename + '"',
+            "",
+        ]
     return "\n".join(lines)
+
+
+def install_ghc_compat(cabal, work):
+    """Install ghc-compat into a directory of its own, for mhs to search."""
+    target = work / "ghc-compat"
+    if not (target / "packages").is_dir():
+        proc = subprocess.run(
+            [
+                cabal,
+                "--store-dir=" + str(work / "store"),
+                "install",
+                "--lib",
+                "ghc-compat",
+                "--ignore-project",
+                "--mhs",
+                "--with-compiler=mhs",
+                "--index-state=" + INDEX_STATE,
+                "--package-env=" + str(target),
+            ],
+            cwd=work,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+        (work / "logs" / "install-ghc-compat.log").write_bytes(proc.stdout)
+        if proc.returncode != 0:
+            sys.exit("could not install ghc-compat, see logs/install-ghc-compat.log")
+    return str(target)
 
 
 def corpus_cabal(pkg):
@@ -319,6 +379,11 @@ def main():
     parser.add_argument("--work", required=True, type=pathlib.Path, help="directory for the projects, store and logs")
     parser.add_argument("--first", type=int, default=0, help="index of the first package to build")
     parser.add_argument("--last", type=int, default=None, help="index of the last package to build")
+    parser.add_argument(
+        "--without-ghc-compat",
+        action="store_true",
+        help="do not install ghc-compat for mhs to find: build every package with what it declares only",
+    )
     args = parser.parse_args()
 
     cabal = str(pathlib.Path(args.cabal).resolve())
@@ -330,6 +395,9 @@ def main():
 
     (work / "logs").mkdir(parents=True, exist_ok=True)
     (work / "corpus").mkdir(exist_ok=True)
+    if not args.without_ghc_compat:
+        global GHC_COMPAT_DIR
+        GHC_COMPAT_DIR = install_ghc_compat(cabal, work)
     results_file = work / "results.json"
     results = json.loads(results_file.read_text()) if results_file.exists() else {"packages": {}}
     results["inputs"] = inputs(cabal, makefile)
