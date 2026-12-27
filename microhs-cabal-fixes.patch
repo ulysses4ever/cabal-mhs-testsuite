@@ -1,34 +1,44 @@
 diff --git a/MicroHs.cabal b/MicroHs.cabal
-index c3426e0..2d7ea0c 100644
+index 18dc9793..53bbed03 100644
 --- a/MicroHs.cabal
 +++ b/MicroHs.cabal
-@@ -103,19 +103,19 @@ executable mhs
-                        Text.PrettyPrint.HughesPJLite
-                        Text.PrettyPrint.HughesPJLiteClass
+@@ -101,24 +101,24 @@ executable mhs
+                        MicroHs.TypeCheck
+                        MicroHs.Version
+                        MicroHs.WordSet
+-                       Mhs.Text.ParserComb
+-                       Mhs.Text.PrettyPrint.HughesPJLite
+-                       Mhs.Text.PrettyPrint.HughesPJLiteClass
                         System.Console.SimpleReadline
 -                       Data.Double
 -                       Data.Integer
-                        PrimTable
  --                       MhsEval
                         MHSPrelude
 +
 +  if impl(ghc)
-+    hs-source-dirs:    ghc src
++    hs-source-dirs:    ghc src lib/libmhs
 +    other-modules:     Data.Double
 +                       Data.Integer
++                       Mhs.Text.ParserComb
++                       Mhs.Text.PrettyPrint.HughesPJLite
++                       Mhs.Text.PrettyPrint.HughesPJLiteClass
++                       Mhs.WordMap
+                        MiniPrelude
++                       System.Compress
                         System.IO.MD5
                         System.IO.Serialize
                         System.IO.TimeMilli
                         System.IO.Transducers
-                        System.Compress
+-                       System.Compress
+-                       Mhs.WordMap
 -
 -  if impl(ghc)
--    hs-source-dirs:    ghc src
+-    hs-source-dirs:    ghc src lib/libmhs
      build-depends:     base         >= 4.10 && < 4.29,
                         bytestring   >= 0.5 && < 0.20,
                         deepseq      >= 1.1 && < 1.8,
 diff --git a/lib/base.cabal b/lib/base.cabal
-index 76d4444..807d3c6 100644
+index e3acd28d..54af9921 100644
 --- a/lib/base.cabal
 +++ b/lib/base.cabal
 @@ -15,7 +15,7 @@ flag gmp
@@ -38,9 +48,9 @@ index 76d4444..807d3c6 100644
 -library base
 +library
      if flag(gmp)
-       hs-source-dirs: gmp .
+       hs-source-dirs: gmp . libmhs
      else
-@@ -85,7 +85,6 @@ library base
+@@ -100,7 +100,6 @@ library base
          Data.Eq
          Data.Fixed
          Data.Float
@@ -48,7 +58,7 @@ index 76d4444..807d3c6 100644
          Data.Floating
          Data.Foldable
          Data.Foldable1
-@@ -227,10 +226,6 @@ library base
+@@ -302,10 +301,6 @@ library base
          Control.Concurrent.STM.Internal.TransactionLog
          Control.Concurrent.STM.STMMonad
          Control.Exception.Internal
@@ -56,10 +66,10 @@ index 76d4444..807d3c6 100644
 -        Control.Exception.Internal.Set
 -        Control.Exception.Internal.TVar
 -        Control.Exception.Internal.TransactionLog
-         Control.Monad.ST_Type
-         Data.Bits.Base
-         Data.Bool_Type
-@@ -242,8 +237,6 @@ library base
+         Control.Monad.Internal
+ --        Control.Monad.ST_Type
+         Data.Array.IOArray
+@@ -320,8 +315,6 @@ library base
          Data.Data_Class
          Data.Foldable.Internal
          Data.Functor.Const_Type

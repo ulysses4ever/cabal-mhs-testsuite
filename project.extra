@@ -7,8 +7,13 @@
 -- The indexed-traversable fork of MicroHs caps containers below 0.8, but
 -- containers-0.7 depends on template-haskell, and 0.8 is the first version
 -- that mhs can build. QuickCheck from git is already 2.19.0.0, which
--- hspec-core and hspec cap below.
-allow-newer: indexed-traversable:containers, hspec-core:QuickCheck, hspec:QuickCheck
+-- hspec-core and hspec cap below. fail caps base below 4.9 for every compiler
+-- but GHC 8.0 and later.
+allow-newer: indexed-traversable:containers, hspec-core:QuickCheck, hspec:QuickCheck, fail:base
+
+-- case-insensitive needs deepseq 1.4.6, and the one that the base of mhs
+-- bundles is registered as 1.4.4.0.
+allow-older: case-insensitive:deepseq
 
 -- xhtml-3000.3 and later import Data.Text.Lazy.Encoding, which the base of
 -- mhs does not have.

@@ -1,0 +1,900 @@
+{
+ "packages": {
+  "ghc-compat": {
+   "index": 0,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "colour": {
+   "index": 1,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "ansi-terminal-types": {
+   "index": 2,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "ansi-terminal": {
+   "index": 3,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "unordered-containers": {
+   "index": 4,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "async": {
+   "index": 5,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "call-stack": {
+   "index": 6,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": true
+  },
+  "containers": {
+   "index": 7,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 39,
+   "git": false
+  },
+  "time": {
+   "index": 8,
+   "status": "ok",
+   "failed": [],
+   "output": "time zone EST, now 2026-12-27 11:10:31.372983 EST",
+   "seconds": 28,
+   "git": false
+  },
+  "polyparse": {
+   "index": 9,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 23,
+   "git": false
+  },
+  "cpphs": {
+   "index": 10,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "transformers": {
+   "index": 11,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 26,
+   "git": false
+  },
+  "mtl": {
+   "index": 12,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "exceptions": {
+   "index": 13,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "os-string": {
+   "index": 14,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 23,
+   "git": false
+  },
+  "filepath": {
+   "index": 15,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "granite": {
+   "index": 16,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "haskell-lexer": {
+   "index": 17,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "HUnit": {
+   "index": 18,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "hspec-expectations": {
+   "index": 19,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "monad-loops": {
+   "index": 20,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "nanospec": {
+   "index": 21,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "parsec": {
+   "index": 22,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 32,
+   "git": false
+  },
+  "pretty": {
+   "index": 23,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": true
+  },
+  "prettyprinter": {
+   "index": 24,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 23,
+   "git": true
+  },
+  "prettyprinter-ansi-terminal": {
+   "index": 25,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 29,
+   "git": true
+  },
+  "prettyprinter-compat-annotated-wl-pprint": {
+   "index": 26,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": true
+  },
+  "prettyprinter-compat-ansi-wl-pprint": {
+   "index": 27,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": true
+  },
+  "prettyprinter-compat-wl-pprint": {
+   "index": 28,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": true
+  },
+  "splitmix": {
+   "index": 29,
+   "status": "ok",
+   "failed": [],
+   "output": "splitmix 5878751721307915664",
+   "seconds": 28,
+   "git": false
+  },
+  "random": {
+   "index": 30,
+   "status": "ok",
+   "failed": [],
+   "output": "random 6",
+   "seconds": 24,
+   "git": false
+  },
+  "QuickCheck": {
+   "index": 31,
+   "status": "ok",
+   "failed": [],
+   "output": "+++ OK, passed 100 tests.",
+   "seconds": 47,
+   "git": true
+  },
+  "quickcheck-io": {
+   "index": 32,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "simple-affine-space": {
+   "index": 33,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "split": {
+   "index": 34,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "tagged": {
+   "index": 35,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": true
+  },
+  "tagsoup": {
+   "index": 36,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "optparse-applicative": {
+   "index": 37,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 35,
+   "git": true
+  },
+  "semigroups": {
+   "index": 38,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "xhtml": {
+   "index": 39,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "heaps": {
+   "index": 40,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "fingertree": {
+   "index": 41,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "fgl": {
+   "index": 42,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 44,
+   "git": true
+  },
+  "psqueues": {
+   "index": 43,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "PSQueue": {
+   "index": 44,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "edit-distance": {
+   "index": 45,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 36,
+   "git": false
+  },
+  "StateVar": {
+   "index": 46,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "unliftio-core": {
+   "index": 47,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "vault": {
+   "index": 48,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 26,
+   "git": false
+  },
+  "js-dgtable": {
+   "index": 49,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "js-flot": {
+   "index": 50,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "js-jquery": {
+   "index": 51,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "transformers-compat": {
+   "index": 52,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": true
+  },
+  "mmorph": {
+   "index": 53,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "base-orphans": {
+   "index": 54,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "foldable1-classes-compat": {
+   "index": 55,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "bifunctor-classes-compat": {
+   "index": 56,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "indexed-traversable": {
+   "index": 57,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 39,
+   "git": true
+  },
+  "parallel": {
+   "index": 58,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "newtype": {
+   "index": 59,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "Diff": {
+   "index": 60,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 25,
+   "git": false
+  },
+  "void": {
+   "index": 61,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "character-ps": {
+   "index": 62,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "contravariant": {
+   "index": 63,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "distributive": {
+   "index": 64,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 23,
+   "git": false
+  },
+  "comonad": {
+   "index": 65,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "parser-combinators": {
+   "index": 66,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "data-default": {
+   "index": 67,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "data-default-class": {
+   "index": 68,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "terminfo": {
+   "index": 69,
+   "status": "ok",
+   "failed": [],
+   "output": "terminfo columns Just 80, cursor addressing False",
+   "seconds": 22,
+   "git": false
+  },
+  "bimap": {
+   "index": 70,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 28,
+   "git": true
+  },
+  "byteable": {
+   "index": 71,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "bytestring-builder": {
+   "index": 72,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "casing": {
+   "index": 73,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 28,
+   "git": false
+  },
+  "composition": {
+   "index": 74,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "cpu": {
+   "index": 75,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "data-ordlist": {
+   "index": 76,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "dlist": {
+   "index": 77,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 23,
+   "git": true
+  },
+  "time-units": {
+   "index": 78,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "xml": {
+   "index": 79,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": true
+  },
+  "numbers": {
+   "index": 80,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "timeit": {
+   "index": 81,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "transformers-base": {
+   "index": 82,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 31,
+   "git": false
+  },
+  "tardis": {
+   "index": 83,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 26,
+   "git": false
+  },
+  "binary": {
+   "index": 84,
+   "status": "ok",
+   "failed": [],
+   "output": "binary (1099511627783,\"binary\") 42",
+   "seconds": 42,
+   "git": true
+  },
+  "assoc": {
+   "index": 85,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "these": {
+   "index": 86,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "case-insensitive": {
+   "index": 87,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "safe": {
+   "index": 88,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "old-locale": {
+   "index": 89,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "fail": {
+   "index": 90,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "clock": {
+   "index": 91,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "haskell-gi-overloading": {
+   "index": 92,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 26,
+   "git": false
+  },
+  "reflection": {
+   "index": 93,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 21,
+   "git": false
+  },
+  "nats": {
+   "index": 94,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "regex-base": {
+   "index": 95,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 38,
+   "git": false
+  },
+  "explicit-exception": {
+   "index": 96,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 28,
+   "git": false
+  },
+  "data-accessor": {
+   "index": 97,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "stm-chans": {
+   "index": 98,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 22,
+   "git": false
+  },
+  "mime-types": {
+   "index": 99,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 25,
+   "git": false
+  },
+  "xml-types": {
+   "index": 100,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 23,
+   "git": false
+  },
+  "iso8601-time": {
+   "index": 101,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 27,
+   "git": false
+  },
+  "xdg-basedir": {
+   "index": 102,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 36,
+   "git": false
+  },
+  "unbounded-delays": {
+   "index": 103,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "data-array-byte": {
+   "index": 104,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  },
+  "data-binary-ieee754": {
+   "index": 105,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 24,
+   "git": false
+  },
+  "time-locale-compat": {
+   "index": 106,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "groups": {
+   "index": 107,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "hostname": {
+   "index": 108,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 20,
+   "git": false
+  },
+  "mtl-compat": {
+   "index": 109,
+   "status": "ok",
+   "failed": [],
+   "output": "",
+   "seconds": 19,
+   "git": false
+  }
+ },
+ "inputs": {
+  "cabal": [
+   "compiled using version 3.19.0.0 of the Cabal library"
+  ],
+  "mhs": "0.18.5.0",
+  "cc": [
+   "gcc (GCC) 16.2.0"
+  ],
+  "mhs packages": [
+   "base-0.18.5.0"
+  ],
+  "MicroHs commit": "b5800ccf1b12f887725eeeef1f92bf6f39cf6045",
+  "index-state": "2026-12-05T13:00:59Z",
+  "project.extra": "-- Added to the project of every step of the replay.\n--\n-- mcabal, which Makefile.packages is written for, ignores version bounds.\n-- These lift the few bounds that stand between a package of the list and the\n-- versions of its dependencies that support mhs.\n\n-- The indexed-traversable fork of MicroHs caps containers below 0.8, but\n-- containers-0.7 depends on template-haskell, and 0.8 is the first version\n-- that mhs can build. QuickCheck from git is already 2.19.0.0, which\n-- hspec-core and hspec cap below. fail caps base below 4.9 for every compiler\n-- but GHC 8.0 and later.\nallow-newer: indexed-traversable:containers, hspec-core:QuickCheck, hspec:QuickCheck, fail:base\n\n-- case-insensitive needs deepseq 1.4.6, and the one that the base of mhs\n-- bundles is registered as 1.4.4.0.\nallow-older: case-insensitive:deepseq\n\n-- xhtml-3000.3 and later import Data.Text.Lazy.Encoding, which the base of\n-- mhs does not have.\nconstraints: xhtml < 3000.3\n",
+  "date": "2026-12-27T06:06:55Z"
+ }
+}

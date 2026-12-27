@@ -279,7 +279,7 @@ Could not find module: Control.Exception.Internal.Map with any suffix: ["chs","h
 
 **14. `MicroHs.cabal` lists for every compiler modules that only GHC needs.**
 
-`Data.Double`, `Data.Integer`, `System.IO.MD5`, `System.IO.Serialize`, `System.IO.TimeMilli`, `System.IO.Transducers` and `System.Compress` are in the `other-modules` of the executable, but have sources only in `ghc/`; with mhs, base provides them.
+`Data.Double`, `Data.Integer`, `MiniPrelude`, `System.Compress`, `System.IO.MD5`, `System.IO.Serialize`, `System.IO.TimeMilli`, `System.IO.Transducers`, `Mhs.WordMap`, `Mhs.Text.ParserComb` and the two `Mhs.Text.PrettyPrint.HughesPJLite` modules are in the `other-modules` of the executable, but have no sources in the directories used with mhs; there, base provides them.
 
 Expected: `cabal build exe:mhs` with mhs, with cabal from #11392, builds mhs. Actual:
 
