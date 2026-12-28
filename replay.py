@@ -158,13 +158,12 @@ def parse(makefile):
     """The 'mcabal install' lines of Makefile.packages, in order."""
     entries = []
     for raw in makefile.read_text().splitlines():
-        line = raw.strip()
-        if not line.startswith("$(MINST)"):
+        line = re.match(r"\s*(?:if .*; then )?\$\(MINST\)([^#;]*)", raw)
+        if not line:
             continue
-        rest = line[len("$(MINST)"):].split("#")[0].strip()
         git = branch = subdir = None
         pkgs = []
-        for tok in shlex.split(rest):
+        for tok in shlex.split(line.group(1)):
             if tok.startswith("--git="):
                 parts = tok[len("--git="):].split()
                 git = parts[0]

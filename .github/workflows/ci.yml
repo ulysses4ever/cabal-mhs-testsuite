@@ -16,24 +16,22 @@ on:
         default: haskell/cabal
       cabal-ref:
         description: The commit or branch of cabal to build
-        default: a1afa7eecfa0f5c773bb4e8dd92cbf56f3c934b5
+        default: f0640dd04cc2b8463b525e7bbe32f14b8872852d
       apply-patches:
         description: Apply the patches of this repository to cabal (they predate the commit of the PR built by default)
         type: boolean
         default: false
       microhs-ref:
         description: The tag or commit of MicroHs
-        default: b5800ccf1b12f887725eeeef1f92bf6f39cf6045
+        default: v0.18.6.0
 
 env:
   CABAL_REPOSITORY: ${{ inputs.cabal-repository || 'haskell/cabal' }}
   # The head of https://github.com/haskell/cabal/pull/11392: its commits are
   # live there, and the patches of this repository predate them.
-  CABAL_REF: ${{ inputs.cabal-ref || 'a1afa7eecfa0f5c773bb4e8dd92cbf56f3c934b5' }}
+  CABAL_REF: ${{ inputs.cabal-ref || 'f0640dd04cc2b8463b525e7bbe32f14b8872852d' }}
   APPLY_PATCHES: ${{ github.event_name == 'workflow_dispatch' && inputs.apply-patches }}
-  # The merge of augustss/MicroHs#654, which put the modules of ghc-compat in
-  # base, until the release after 0.18.5.0.
-  MICROHS_REF: ${{ inputs.microhs-ref || 'b5800ccf1b12f887725eeeef1f92bf6f39cf6045' }}
+  MICROHS_REF: ${{ inputs.microhs-ref || 'v0.18.6.0' }}
 
 jobs:
   replay:
@@ -102,7 +100,7 @@ jobs:
 
       - name: Build and install MicroHs
         run: |
-          echo "$HOME/.mcabal/bin" >> "$GITHUB_PATH"
+          printf '%s\n' "$HOME/.mcabal/bin" "$HOME/.mcabal/libexec" >> "$GITHUB_PATH"
           export PATH="$HOME/.mcabal/bin:$PATH"
           if [ "${{ steps.microhs.outputs.cache-hit }}" != true ]; then
             make -C microhs minstall
@@ -115,13 +113,7 @@ jobs:
         run: >
           cabal run cabal-testsuite:exe:cabal-tests --
           --with-cabal="$HOME/cabal-mhs"
-          cabal-testsuite/PackageTests/MHS/Build/cabal.test.hs
-          cabal-testsuite/PackageTests/MHS/Macros/cabal.test.hs
-          cabal-testsuite/PackageTests/MHS/CSources/cabal.test.hs
-          cabal-testsuite/PackageTests/MHS/InstallLib/cabal.test.hs
-          cabal-testsuite/PackageTests/MHS/ConfigureScript/cabal.test.hs
-          cabal-testsuite/PackageTests/MHS/Preprocess/cabal.test.hs
-          cabal-testsuite/PackageTests/MHS/ReexportRenamed/cabal.test.hs
+          cabal-testsuite/PackageTests/MHS/*/cabal.test.hs
           cabal-testsuite/PackageTests/NewBuild/SourceRepositoryPackageRenamed/cabal.test.hs
 
       - name: Build MicroHs with cabal

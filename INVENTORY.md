@@ -2,13 +2,13 @@
 
 What the work on [haskell/cabal#11392](https://github.com/haskell/cabal/pull/11392), cabal building packages with MicroHs, found outside cabal: in mhs, in the MicroHs repository, in MicroCabal, and in packages on Hackage. It comes from replaying MicroHs's package list with cabal ([`replay.py`](replay.py)), from running small programs with each package, and from building MicroHs itself with cabal.
 
-Every bug comes with an example, what was expected, and what happens, and every item says whether users of mhs who do not use cabal, with plain `mhs` or with `mcabal`, are affected. The examples ran with MicroHs v0.16.9.0 and GCC 15 on Linux; outputs are cut to the lines that matter, and home directories are shortened to `~`. On 2026-10-16 every item was checked again against MicroHs master, e11ae21 of 2026-10-15 (version 0.16.10.0), and MicroCabal main, 50d4625, and the items about packages against their latest versions on Hackage: all still hold, but item 20, which time 1.16.0.1 fixed, and item 23, half of which hspec-core 2.11.18 resolved. On master, mhs prints its errors as `File:line:col: error: X` with an excerpt of the source, rather than `mhs: uncaught exception: error: X` as in the outputs below. None of it has been reported upstream yet.
+Every bug comes with an example, what was expected, and what happens, and every item says whether users of mhs who do not use cabal, with plain `mhs` or with `mcabal`, are affected. The examples ran with MicroHs v0.16.9.0 and GCC 15 on Linux; outputs are cut to the lines that matter, and home directories are shortened to `~`. On 2026-10-16 every item was checked again against MicroHs master, e11ae21 of 2026-10-15 (version 0.16.10.0), and MicroCabal main, 50d4625, and the items about packages against their latest versions on Hackage: all still hold, but item 20, which time 1.16.0.1 fixed, and item 23, half of which hspec-core 2.11.18 resolved. On master, mhs prints its errors as `File:line:col: error: X` with an excerpt of the source, rather than `mhs: uncaught exception: error: X` as in the outputs below. None of it has been reported upstream yet. On 2026-12-28 the bugs of mhs (items 1 to 4) and the patch for items 11 to 14 were checked again with mhs 0.18.6.0: item 1 is fixed since 0.18.0.0 and `"dynamic"` of item 4 since 0.17.4.0, and the rest still holds.
 
 ## mhs
 
 ### Bugs
 
-**1. An installed mhs never searches the package directory of the user.**
+**1. An installed mhs never searches the package directory of the user.** Fixed in mhs 0.18.0.0, where that directory is `~/.mcabal/mhs-<version>`.
 
 `mhs.conf` sets `packageDbPath = "$MHSPKG:$HOME/.mcabal-user/mhs-$VERSION"`: the package directory of the installation, where `base` is, then the package directory of the user. An mhs that runs from an installation expands `$MHSPKG` and `$HOME` right, but `$VERSION` to the directory of its installation instead of its version, so the second directory is a path that cannot exist.
 
@@ -182,7 +182,7 @@ Fix: declare the function from its Haskell type when the import names no header,
 
 Without cabal: every user of mhs whose program reaches such an import, in their own code or in a package; terminfo and cpu are two (items 21 and 22).
 
-**4. `foreign import ccall "wrapper"` and `"dynamic"` are not implemented.**
+**4. `foreign import ccall "wrapper"` and `"dynamic"` are not implemented.** `"dynamic"` is since mhs 0.17.4.0.
 
 Example:
 
@@ -327,9 +327,9 @@ Building base with cabal also takes `allow-boot-library-installs: True` in `caba
 
 These are inconsistencies rather than bugs: they make no visible difference with mcabal.
 
-**17. hashable is presented at 1.0.0.0.** MicroCabal calls it "very rudimentary", but the `Data.Hashable` of mhs has the API of the 1.4 series, which unordered-containers and these require. mcabal ignores bounds, and no package of the list tests `MIN_VERSION_hashable`, so it makes no difference there. cabal presents it at 1.4.7.0.
+**17. hashable is presented at 1.0.0.0.** Fixed: MicroCabal has it at 1.4.7.0 as of 2026-12-28. MicroCabal calls it "very rudimentary", but the `Data.Hashable` of mhs has the API of the 1.4 series, which unordered-containers and these require. mcabal ignores bounds, and no package of the list tests `MIN_VERSION_hashable`, so it makes no difference there. cabal presents it at 1.4.7.0.
 
-**18. mcabal installs into `~/.mcabal/mhs-<version>`**, or `$CABALDIR`, which is the package directory of mhs itself after `make minstall`, rather than into the user directory that `mhs.conf` names, `~/.mcabal-user/mhs-<version>`. `cabal install --lib` installs where mcabal does, so that mhs finds what both install in spite of item 1. When mhs is installed elsewhere, plain `mhs` searches neither directory.
+**18. mcabal installs into `~/.mcabal/mhs-<version>`**, or `$CABALDIR`, which is the package directory of mhs itself after `make minstall`, rather than into the user directory that `mhs.conf` named before mhs 0.18.0.0, `~/.mcabal-user/mhs-<version>`. `cabal install --lib` installs where mcabal does, so that mhs finds what both install in spite of item 1. When such an mhs is installed elsewhere, it searches neither directory.
 
 ## Packages on Hackage
 
@@ -373,7 +373,7 @@ main = do
 | `Asia/Tokyo` | `JST 540` | `JST -540` |
 | `UTC` | `UTC 0` | `UTC 0` |
 
-Fix: negate it, as the branch for Windows does, and name the zone from `tzname[1]` when `tm_isdst` is set. time 1.16.0.1, of 2026-07-20, does both ("fix Unix timezone fallback offset sign and DST abbreviation"), and with it the example prints `EDT -240` and `JST 540`. MicroCabal still pins time 1.15, and the `index-state` of the replay, 2026-07-16, predates the fix.
+Fix: negate it, as the branch for Windows does, and name the zone from `tzname[1]` when `tm_isdst` is set. time 1.16.0.1, of 2026-07-20, does both ("fix Unix timezone fallback offset sign and DST abbreviation"), and with it the example prints `EDT -240` and `JST 540`. MicroCabal still pins time 1.15, and in the replay `splitmix` caps time below 1.16.
 
 Without cabal: every user of mhs whose program uses time zones outside UTC, with mcabal too.
 
