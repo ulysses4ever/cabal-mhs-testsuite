@@ -9,6 +9,8 @@ on:
     paths-ignore: ['README.md', 'INVENTORY.md', 'results/**']
   pull_request:
     paths-ignore: ['README.md', 'INVENTORY.md', 'results/**']
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
     inputs:
       cabal-repository:
@@ -39,6 +41,14 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+
+      - name: Take the latest release of MicroHs in the weekly run
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo augustss/MicroHs --json tagName --jq .tagName)
+          echo "MICROHS_REF=$tag" >> "$GITHUB_ENV"
 
       - name: Install curses, which terminfo needs
         run: sudo apt-get update && sudo apt-get install -y libncurses-dev
