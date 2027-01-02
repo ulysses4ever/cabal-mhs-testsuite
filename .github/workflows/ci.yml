@@ -18,7 +18,7 @@ on:
         default: haskell/cabal
       cabal-ref:
         description: The commit or branch of cabal to build
-        default: ec2d250c787174b07a2c1de0e22e7dff368b83f8
+        default: 328a0dd518e12214d9b3864126588cc737758eb4
       apply-patches:
         description: Apply the patches of this repository to cabal (they predate the commit of the PR built by default)
         type: boolean
@@ -31,7 +31,7 @@ env:
   CABAL_REPOSITORY: ${{ inputs.cabal-repository || 'haskell/cabal' }}
   # The head of https://github.com/haskell/cabal/pull/11392: its commits are
   # live there, and the patches of this repository predate them.
-  CABAL_REF: ${{ inputs.cabal-ref || 'ec2d250c787174b07a2c1de0e22e7dff368b83f8' }}
+  CABAL_REF: ${{ inputs.cabal-ref || '328a0dd518e12214d9b3864126588cc737758eb4' }}
   APPLY_PATCHES: ${{ github.event_name == 'workflow_dispatch' && inputs.apply-patches }}
   MICROHS_REF: ${{ inputs.microhs-ref || 'v0.18.8.0' }}
 

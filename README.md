@@ -50,6 +50,7 @@ While the patches were written, the replay of the 91 packages measured each step
 | the PR on `master` of 2026-12-27, on MicroHs's list at `b5800cc`, where `base` has the modules of `ghc-compat`: the project names only the fork of `random` ([local run](results/2026-12-27-ghc-compat-in-base/summary.md)) | 110 of 110 build and run; MicroHs has disabled `hspec-core`, `hspec-discover` and `hspec` in the list for now |
 | the PR at `f0640dd`, on MicroHs's list at v0.18.6.0, which no longer has `ghc-compat` ([local run](results/2026-12-28-mhs-0.18.6.0/summary.md)) | 109 of 109 build and run |
 | the PR at `ec2d250`, which gives mhs the dependencies of a package before the package, as mhs needs since 0.18.7.0, with the binary release of mhs 0.18.8.0 ([local run](results/2026-12-29-mhs-0.18.8.0/summary.md)) | 109 of 109 build and run |
+| the PR at `328a0dd`, rebased on `master` of 2027-01-01, with the fixes after one more review, with the same mhs and the same list ([local run](results/2027-01-01-after-review/summary.md)) | 109 of 109 build and run |
 
 ## Building MicroHs with cabal
 
@@ -99,7 +100,7 @@ make -C MicroHs minstall
 # cabal at the head of the PR
 git clone https://github.com/haskell/cabal
 git -C cabal fetch origin pull/11392/head
-git -C cabal checkout ec2d250c787174b07a2c1de0e22e7dff368b83f8
+git -C cabal checkout 328a0dd518e12214d9b3864126588cc737758eb4
 (cd cabal && cabal build cabal-install:exe:cabal)
 
 # the replay, about half an hour
